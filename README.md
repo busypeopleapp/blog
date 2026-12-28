@@ -8,8 +8,6 @@ hugo server -D -F   # http://localhost:1313, drafts and future articles included
 hugo                # writes public/
 ```
 
-In VS Code, "Run and Debug" has the same: "Blog: all articles", and "Blog: as published today", without drafts and future articles.
-
 ## Writing an article
 
 Create `content/posts/<slug>/index.en.md` and `index.fr.md`. The address is `/<language>/<slug>/`.
