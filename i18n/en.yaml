@@ -15,3 +15,10 @@ siteLink: { other: "Discover BusyPeople" }
 source: { other: "Source code" }
 notFound: { other: "This page does not exist" }
 allArticles: { other: "All articles" }
+comments: { other: "Comments" }
+commentsLead: { other: "They live on GitHub, and you need an account there to write one. Nothing is loaded from GitHub or giscus until you ask for them. This device then remembers your choice for the next articles." }
+commentsShow: { other: "Show the comments" }
+commentsHide: { other: "Hide the comments, and stop opening them on every article" }
+commentsLink: { other: "Read the comments on GitHub" }
+license: { other: "The articles and the code of this blog are under the MIT license: copy them, share them, translate them, change them, even sell them. Just keep the copyright and license notice with them." }
+licenseLink: { other: "Read the license" }

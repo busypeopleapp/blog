@@ -1,0 +1,11 @@
+{{- /* Comments, kept in the Discussions of the blog's repository by giscus (giscus.app).
+       Nothing comes from giscus before the reader asks for it: see main.js. */ -}}
+{{- with site.Params.comments }}
+<section class="comments" aria-labelledby="comments">
+  <h2 id="comments">{{ i18n "comments" }}</h2>
+  <p>{{ i18n "commentsLead" }}</p>
+  <button type="button" class="btn" data-comments data-repo="{{ .repo }}" data-repo-id="{{ .repoID }}" data-category="{{ .category }}" data-category-id="{{ .categoryID }}" data-lang="{{ site.Language.Lang }}" hidden>{{ i18n "commentsShow" }}</button>
+  <button type="button" class="link" data-comments-close hidden>{{ i18n "commentsHide" }}</button>
+  <noscript><p><a href="https://github.com/{{ .repo }}/discussions">{{ i18n "commentsLink" }}</a></p></noscript>
+</section>
+{{- end }}

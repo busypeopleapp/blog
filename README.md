@@ -35,15 +35,19 @@ An article dated in the future stays hidden until its day: the site is also buil
 
 Once, in the settings of the repository, **Pages**: choose "GitHub Actions" as the source, set `blog.busypeople.app` as the custom domain, then "Enforce HTTPS" when the certificate is ready.
 
+## Comments
+
+They are kept in this repository's Discussions by [giscus](https://giscus.app), one discussion per article and language, opened by the first comment. giscus is loaded only when a reader presses the button; their browser remembers it (`bp-comments` in `localStorage`) and opens the comments of the next articles, until they hide them. The identifiers are in `hugo.yaml`, and `giscus.json` lists the sites allowed to show them. The [giscus app](https://github.com/apps/giscus) must be installed on the repository.
+
 ## Files
 
 - `assets/css/main.css`: the whole design, with its colours at the top.
 - `assets/js/main.js`: theme, copy buttons, table of contents, diagrams.
 - `i18n/`: the texts of the interface.
-- `static/`: fonts (Rubik, Inter, JetBrains Mono, under the SIL Open Font License) and Mermaid, hosted by the site itself: readers' browsers call no other host.
+- `static/`: fonts (Rubik, Inter, JetBrains Mono, under the SIL Open Font License) and Mermaid, hosted by the site itself: readers' browsers call no other host, unless they ask for the comments.
 - `tools/cover-openapi.py`: draws the picture of the OpenAPI article.
 - `tools/share-images.py`: draws the pictures shown when a page is shared, in `assets/share/`. Run it for each new article, and again when its title or cover changes.
 
 ## License
 
-[MIT](LICENSE.md). The fonts and Mermaid keep their own licences.
+[MIT](LICENSE.md), articles included: copy them, share them, translate them, as long as you keep the copyright and license notice. The fonts and Mermaid keep their own licences.

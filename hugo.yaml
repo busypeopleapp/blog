@@ -35,3 +35,8 @@ markup:
 params:
   siteURL: https://busypeople.app
   codeURL: https://github.com/busypeopleapp
+  comments: # public identifiers, from https://giscus.app
+    repo: busypeopleapp/blog
+    repoID: R_kgDOWkpj9w
+    category: Announcements # only maintainers and giscus open discussions there, everyone can answer
+    categoryID: DIC_kwDOWkpj984DOkOm

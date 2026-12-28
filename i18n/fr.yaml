@@ -15,3 +15,10 @@ siteLink: { other: "Découvrir BusyPeople" }
 source: { other: "Code source" }
 notFound: { other: "Cette page n’existe pas" }
 allArticles: { other: "Tous les articles" }
+comments: { other: "Commentaires" }
+commentsLead: { other: "Ils sont sur GitHub, et il faut y avoir un compte pour écrire. Rien n’est chargé depuis GitHub ou giscus tant que vous ne les demandez pas. Cet appareil retient ensuite votre choix pour les articles suivants." }
+commentsShow: { other: "Afficher les commentaires" }
+commentsHide: { other: "Masquer les commentaires, et ne plus les ouvrir à chaque article" }
+commentsLink: { other: "Lire les commentaires sur GitHub" }
+license: { other: "Les articles et le code de ce blog sont sous licence MIT : copiez-les, partagez-les, traduisez-les, modifiez-les, vendez-les même. Gardez seulement avec eux la mention de copyright et de licence." }
+licenseLink: { other: "Lire la licence" }

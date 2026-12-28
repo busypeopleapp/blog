@@ -44,6 +44,51 @@
     mark();
   }
 
+  // Comments: giscus is loaded when the reader asks, or comes back from signing in to GitHub.
+  // The choice is kept: on the next articles, it is loaded as the reader gets close to the comments.
+  const open = document.querySelector('[data-comments]');
+  if (open) {
+    const giscus = 'https://giscus.app';
+    const close = document.querySelector('[data-comments-close]');
+    const theme = () => (isDark() ? 'transparent_dark' : 'noborder_light');
+    const remember = (yes) => {
+      try { yes ? localStorage.setItem('bp-comments', 'open') : localStorage.removeItem('bp-comments'); } catch {}
+    };
+    const remembered = () => {
+      try { return localStorage.getItem('bp-comments') === 'open'; } catch { return false; }
+    };
+    const near = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && show(), { rootMargin: '600px' });
+    const hide = () => {
+      near.disconnect();
+      for (const el of document.querySelectorAll('.comments script, .giscus')) el.remove();
+      open.hidden = false;
+      close.hidden = true;
+    };
+    const show = () => {
+      near.disconnect();
+      if (document.querySelector('.comments script')) return;
+      const script = document.createElement('script');
+      Object.assign(script.dataset, open.dataset, {
+        mapping: 'pathname', strict: '1', reactionsEnabled: '1', inputPosition: 'top', theme: theme(),
+      });
+      script.src = `${giscus}/client.js`;
+      script.crossOrigin = 'anonymous';
+      script.onerror = hide;
+      open.hidden = true;
+      close.hidden = false;
+      close.before(script);
+    };
+    const repaint = () => document.querySelector('iframe.giscus-frame')?.contentWindow
+      .postMessage({ giscus: { setConfig: { theme: theme() } } }, giscus);
+    open.hidden = false;
+    open.addEventListener('click', () => { remember(true); show(); close.focus({ preventScroll: true }); });
+    close.addEventListener('click', () => { remember(false); hide(); open.focus(); });
+    night.addEventListener('change', repaint);
+    new MutationObserver(repaint).observe(root, { attributeFilter: ['data-theme'] });
+    if (new URLSearchParams(location.search).has('giscus')) show();
+    else if (remembered()) near.observe(open);
+  }
+
   // Mermaid diagrams: drawn with the page's colours, again when the theme changes.
   // On a phone, left-to-right flowcharts are drawn top to bottom, or they would be unreadable.
   const diagrams = [...document.querySelectorAll('.mermaid')].map((el) => ({ el, text: el.textContent }));

@@ -18,5 +18,6 @@
     <details open><summary>{{ i18n "contents" }}</summary>{{ .TableOfContents }}</details>
   </aside>
   <article>{{ .Content }}</article>
+  {{- partial "comments.html" . }}
 </div>
 {{ end }}

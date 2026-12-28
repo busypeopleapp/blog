@@ -1,0 +1,4 @@
+{
+  "origins": ["https://blog.busypeople.app"],
+  "originsRegex": ["^http://localhost:[0-9]+$"]
+}
