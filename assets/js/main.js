@@ -24,6 +24,7 @@
   }
 
   // Contents: closed on small screens, and the current section is marked.
+  const heads = [...document.querySelectorAll('article h2[id]')];
   const toc = document.querySelector('.toc details');
   if (toc) {
     const wide = matchMedia('(width >= 1080px)');
@@ -31,7 +32,6 @@
     fit();
     wide.addEventListener('change', fit);
     const links = new Map([...toc.querySelectorAll('a')].map((a) => [decodeURIComponent(a.hash.slice(1)), a]));
-    const heads = [...document.querySelectorAll('article h2[id]')];
     let current;
     const mark = () => {
       const id = heads.findLast((h) => h.getBoundingClientRect().top < innerHeight * 0.3)?.id;
@@ -90,8 +90,15 @@
   }
 
   // Mermaid diagrams: drawn with the page's colours, again when the theme changes.
+  // Mermaid is heavy: it is loaded as the reader gets close to the first diagram.
   // On a phone, left-to-right flowcharts are drawn top to bottom, or they would be unreadable.
-  const diagrams = [...document.querySelectorAll('.mermaid')].map((el) => ({ el, text: el.textContent }));
+  const diagrams = [...document.querySelectorAll('.mermaid')].map((el) => ({
+    el,
+    text: el.textContent,
+    // Named after its section, for screen readers.
+    label: [texts.diagram, heads.findLast((h) => h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)?.textContent.trim()]
+      .filter(Boolean).join(' '),
+  }));
   const draw = async () => {
     if (!window.mermaid || !diagrams.length) return;
     await document.fonts.load('16px Inter').catch(() => {});
@@ -122,14 +129,25 @@
     }
     await mermaid.run({ nodes: diagrams.map((d) => d.el), suppressErrors: true });
     // Never shrink the text under about 9px: a diagram that is still too wide scrolls.
-    for (const { el } of diagrams) {
+    for (const { el, label } of diagrams) {
       const svg = el.querySelector('svg');
+      svg?.setAttribute('aria-label', label);
       if (svg) svg.style.minWidth = `${Math.round(svg.viewBox.baseVal.width * 0.62)}px`;
     }
   };
   let queue = Promise.resolve();
   const redraw = () => (queue = queue.then(draw, draw));
-  addEventListener('DOMContentLoaded', redraw);
+  if (diagrams.length) {
+    const near = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      near.disconnect();
+      const script = document.createElement('script');
+      script.src = texts.mermaid;
+      script.onload = redraw;
+      document.head.append(script);
+    }, { rootMargin: '1500px' });
+    for (const { el } of diagrams) near.observe(el);
+  }
   night.addEventListener('change', redraw);
   phone.addEventListener('change', redraw);
   new MutationObserver(redraw).observe(root, { attributeFilter: ['data-theme'] });

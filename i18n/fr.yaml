@@ -22,3 +22,4 @@ commentsHide: { other: "Masquer les commentaires, et ne plus les ouvrir à chaqu
 commentsLink: { other: "Lire les commentaires sur GitHub" }
 license: { other: "Les articles et le code de ce blog sont sous licence MIT : copiez-les, partagez-les, traduisez-les, modifiez-les, vendez-les même. Gardez seulement avec eux la mention de copyright et de licence." }
 licenseLink: { other: "Lire la licence" }
+diagram: { other: "Schéma :" }

@@ -230,7 +230,9 @@ a > code { color: inherit; }
 table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.45; }
 th { text-align: left; font: 600 15px var(--display); color: var(--strong); border-bottom: 2px solid var(--strong); }
 th, td { padding: 11px 16px 11px 0; vertical-align: top; }
-td { border-bottom: 1px solid var(--line); }
+td, tbody th { border-bottom: 1px solid var(--line); }
+tbody th { font: inherit; color: inherit; }
+thead td { border-bottom: 2px solid var(--strong); }
 
 /* List of articles */
 .posts { list-style: none; margin-block: 0; padding-block: 24px 88px; }
@@ -306,6 +308,15 @@ td { border-bottom: 1px solid var(--line); }
   .typed { animation: typed 1.7s .6s step-end backwards; }
   .typed::after { animation: cursor .9s 2.4s step-end 2; }
   h1 mark { animation: mark .5s .15s cubic-bezier(.2, .8, .2, 1) backwards; }
+}
+/* Phones have no room for both: "BusyPeople" for 5 seconds, then the command is typed in its place. */
+@media (width < 700px) and (prefers-reduced-motion: no-preference) {
+  @keyframes leave { to { opacity: 0; } }
+  @keyframes arrive { from { opacity: 0; } }
+  .brand { position: relative; }
+  .brand b { animation: leave .4s 5s forwards; }
+  .brand code { display: block !important; position: absolute; left: 42px; padding: 0; border: 0; font-size: clamp(12px, 3.9vw, 15px); animation: arrive .3s 5.4s backwards, typed 1.7s 5.9s step-end backwards; }
+  .brand code::after { left: 2ch; animation: cursor .9s 7.7s step-end 2; }
 }
 @media (prefers-reduced-motion: reduce) { .logo * { transition: none !important; } }
 @media print { .toc, .comments, .top nav, .bar button, .foot { display: none; } .code pre { white-space: pre-wrap; } }

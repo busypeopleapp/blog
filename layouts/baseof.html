@@ -24,8 +24,11 @@
     {{- end }}
   </style>
   {{- $css := resources.Get "css/main.css" }}
-  {{- if hugo.IsProduction }}{{ $css = $css | minify | fingerprint }}{{ end }}
+  {{- if hugo.IsProduction }}
+  <style>{{ ($css | minify).Content | safeCSS }}</style>
+  {{- else }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  {{- end }}
   <script>try{const t=localStorage.getItem('bp-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
 </head>
 <body>
@@ -34,9 +37,6 @@
   {{ partial "footer.html" . }}
   {{- $js := resources.Get "js/main.js" }}
   {{- if hugo.IsProduction }}{{ $js = $js | minify | fingerprint }}{{ end }}
-  <script src="{{ $js.RelPermalink }}" data-copy="{{ i18n "copy" }}" data-copied="{{ i18n "copied" }}" defer></script>
-  {{- if .Store.Get "mermaid" }}
-  <script src="{{ "js/mermaid-13.0.0.min.js" | relURL }}" data-mermaid defer></script>
-  {{- end }}
+  <script src="{{ $js.RelPermalink }}" data-copy="{{ i18n "copy" }}" data-copied="{{ i18n "copied" }}"{{ if .Store.Get "mermaid" }} data-mermaid="{{ "js/mermaid-13.0.0.min.js" | relURL }}" data-diagram="{{ i18n "diagram" }}"{{ end }} defer></script>
 </body>
 </html>

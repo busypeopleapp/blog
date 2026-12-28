@@ -22,3 +22,4 @@ commentsHide: { other: "Hide the comments, and stop opening them on every articl
 commentsLink: { other: "Read the comments on GitHub" }
 license: { other: "The articles and the code of this blog are under the MIT license: copy them, share them, translate them, change them, even sell them. Just keep the copyright and license notice with them." }
 licenseLink: { other: "Read the license" }
+diagram: { other: "Diagram:" }

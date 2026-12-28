@@ -13,11 +13,11 @@
   </figure>
   {{- end }}
 </div>
-<div class="wrap read" id="main">
+<main class="wrap read" id="main">
   <aside class="toc">
     <details open><summary>{{ i18n "contents" }}</summary>{{ .TableOfContents }}</details>
   </aside>
   <article>{{ .Content }}</article>
   {{- partial "comments.html" . }}
-</div>
+</main>
 {{ end }}
