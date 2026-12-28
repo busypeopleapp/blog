@@ -1,0 +1,12 @@
+<header class="top wrap">
+  <a class="brand" href="{{ site.Home.RelPermalink }}">{{ partial "logo.html" . }}<b>BusyPeople</b><code{{ if .IsHome }} class="typed"{{ end }}><span>git blame us</span></code></a>
+  <nav>
+    {{- range .AllTranslations }}
+    <a class="lang" href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}" aria-label="{{ .Language.Label }}"{{ if eq .Language.Lang site.Language.Lang }} aria-current="true"{{ end }}>{{ .Language.Lang | upper }}</a>
+    {{- end }}
+    <button type="button" data-theme-toggle aria-label="{{ i18n "theme" }}" title="{{ i18n "theme" }}">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+    </button>
+    <a class="gh" href="{{ site.Params.codeURL }}">GitHub</a>
+  </nav>
+</header>

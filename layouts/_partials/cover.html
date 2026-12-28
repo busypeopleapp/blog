@@ -1,0 +1,7 @@
+{{- /* The picture of an article: drawn in HTML (covers/<name>.html), or a file of its folder. */ -}}
+{{- $drawn := printf "covers/%s.html" .Params.cover -}}
+{{- if templates.Exists (printf "_partials/%s" $drawn) }}
+{{ partial $drawn . }}
+{{- else }}{{ with .Resources.Get .Params.cover }}
+<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="">
+{{- else }}{{ errorf "%s: no cover named %q" .File.Path .Params.cover }}{{ end }}{{ end }}

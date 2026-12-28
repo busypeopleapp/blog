@@ -1,0 +1,4 @@
+{{- /* The title, with the words of `mark` on a marker. */ -}}
+{{- $t := replace .title "'" "’" | htmlEscape -}}
+{{- with .mark }}{{ $m := . | htmlEscape }}{{ $t = replace $t $m (printf "<mark>%s</mark>" $m) 1 }}{{ end -}}
+{{- $t | safeHTML -}}

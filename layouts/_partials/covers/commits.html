@@ -1,0 +1,9 @@
+{{- /* Opening picture: one square per commit. coverCount are co-signed by an AI, out of coverTotal. */ -}}
+{{- $n := .Params.coverCount }}{{ $total := .Params.coverTotal -}}
+<div class="commits wrap">
+  <p><b>{{ $n }}</b> {{ index .Params.coverLabels 0 }}</p>
+  <p class="other"><b>{{ sub $total $n }}</b> {{ index .Params.coverLabels 1 }}</p>
+  <div class="squares" aria-hidden="true">
+    {{- range seq $n }}<i></i>{{ end }}{{ range seq (sub $total $n) }}<i class="other"></i>{{ end -}}
+  </div>
+</div>

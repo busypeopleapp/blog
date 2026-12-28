@@ -1,0 +1,20 @@
+{{- /* Opening picture of the article on the shared pages: the same page in a browser and in the desktop app,
+       and the only code that differs, the platform's pageURL. */ -}}
+{{- $page := .Params.coverPage -}}
+<div class="twins wrap">
+  {{- range $i, $label := .Params.coverLabels }}
+  <div class="twin">
+    <h2>{{ $label }}</h2>
+    <div class="window" aria-hidden="true">
+      <div class="chrome"><i></i><i></i><i></i>{{ if eq $i 0 }}<span>https://acme.example.com/docs</span>{{ end }}</div>
+      <div class="body">
+        {{- if eq $i 1 }}<div class="rail"><b>A</b><b>B</b><b>C</b></div>{{ end }}
+        <div class="sheet"><p>{{ index $page 0 }}<span>{{ index $page 1 }}</span></p><hr><hr><hr></div>
+      </div>
+    </div>
+    <pre><code>{{ if eq $i 0 }}pageURL: (path) =>
+  <b>window.location.origin</b> + path{{ else }}pageURL: (path) =>
+  <b>workspaceOrigin(ws.slug, …)</b> + path{{ end }}</code></pre>
+  </div>
+  {{- end }}
+</div>

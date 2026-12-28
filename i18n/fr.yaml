@@ -1,0 +1,17 @@
+name: { other: "git blame us, le blog technique de BusyPeople" }
+lead: { other: "Nos choix, notre code, et ce qui a bien ou mal tourné en chemin." }
+headline: { other: "Comment nous fabriquons BusyPeople" }
+headlineMark: { other: "fabriquons" }
+skip: { other: "Aller au contenu" }
+contents: { other: "Dans cet article" }
+readingTime: { other: "{{ .Count }} min de lecture" }
+theme: { other: "Changer de thème" }
+copy: { other: "Copier" }
+copied: { other: "Copié" }
+code: { other: "Notre code est open source" }
+codeLead: { other: "Le serveur, les applications web et de bureau, et la ligne de commande sont sur GitHub." }
+codeLink: { other: "Lire le code" }
+siteLink: { other: "Découvrir BusyPeople" }
+source: { other: "Code source" }
+notFound: { other: "Cette page n’existe pas" }
+allArticles: { other: "Tous les articles" }

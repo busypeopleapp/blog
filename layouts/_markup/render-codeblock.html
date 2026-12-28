@@ -1,0 +1,7 @@
+{{- /* ```go {file="internal/pkg/rest/openapi3.go"} shows the file name instead of the language. */ -}}
+{{- $names := dict "go" "Go" "yaml" "YAML" "ts" "TypeScript" "sh" "Shell" "sql" "SQL" "json" "JSON" "markdown" "Markdown" "text" "" -}}
+{{- $label := .Attributes.file | default (index $names .Type | default "") -}}
+<div class="code">
+  <div class="bar"><span>{{ $label }}</span><button type="button" data-copy-code>{{ i18n "copy" }}</button></div>
+  {{ transform.Highlight .Inner (.Type | default "text") .Options }}
+</div>

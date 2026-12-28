@@ -1,0 +1,14 @@
+<ol class="posts wrap" id="main">
+  {{- range . }}
+  <li><article>
+    {{- if .Params.cover }}
+    <div class="thumb" aria-hidden="true" inert><div>{{ partial "cover.html" . }}</div></div>
+    {{- end }}
+    <div class="about">
+      <h2><a href="{{ .RelPermalink }}">{{ partial "title.html" (dict "title" .Title) }}</a></h2>
+      <p>{{ partial "text.html" .Description }}</p>
+      {{ if .IsPage }}{{ partial "meta.html" . }}{{ end }}
+    </div>
+  </article></li>
+  {{- end }}
+</ol>

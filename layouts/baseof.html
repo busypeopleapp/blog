@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="{{ site.Language.Lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ i18n "name" }}{{ else }}{{ partial "text.html" .Title }} | BusyPeople{{ end }}</title>
+  {{- $desc := partial "text.html" (.Description | default (i18n "lead")) }}
+  <meta name="description" content="{{ $desc }}">
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+  <meta property="og:title" content="{{ partial "text.html" (.Title | default (i18n "headline")) }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{- range .AllTranslations }}
+  <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+  {{- end }}
+  {{- with .OutputFormats.Get "rss" }}
+  <link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="BusyPeople">
+  {{- end }}
+  <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+  <link rel="preload" href="{{ "fonts/rubik.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ "fonts/inter.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+  <style>
+    {{- range slice "rubik:Rubik:300 900" "inter:Inter:100 900" "jetbrains-mono:JetBrains Mono:100 800" }}
+    {{- $f := split . ":" }}
+    @font-face{font-family:"{{ index $f 1 | safeCSS }}";src:url("{{ printf "fonts/%s.woff2" (index $f 0) | relURL | safeURL }}") format("woff2");font-weight:{{ index $f 2 | safeCSS }};font-display:swap}
+    {{- end }}
+  </style>
+  {{- $css := resources.Get "css/main.css" }}
+  {{- if hugo.IsProduction }}{{ $css = $css | minify | fingerprint }}{{ end }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  <script>try{const t=localStorage.getItem('bp-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+  <a class="skip" href="#main">{{ i18n "skip" }}</a>
+  {{ block "main" . }}{{ end }}
+  {{ partial "footer.html" . }}
+  {{- $js := resources.Get "js/main.js" }}
+  {{- if hugo.IsProduction }}{{ $js = $js | minify | fingerprint }}{{ end }}
+  <script src="{{ $js.RelPermalink }}" data-copy="{{ i18n "copy" }}" data-copied="{{ i18n "copied" }}" defer></script>
+  {{- if .Store.Get "mermaid" }}
+  <script src="{{ "js/mermaid-13.0.0.min.js" | relURL }}" data-mermaid defer></script>
+  {{- end }}
+</body>
+</html>

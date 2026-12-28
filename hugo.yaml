@@ -1,0 +1,37 @@
+baseURL: https://blog.busypeople.app/
+title: BusyPeople
+timeZone: Europe/Paris
+module:
+  hugoVersion:
+    min: 0.173.2
+defaultContentLanguage: en
+defaultContentLanguageInSubdir: true
+enableRobotsTXT: true
+languages:
+  en:
+    label: English
+    locale: en-US
+    weight: 1
+  fr:
+    label: Français
+    locale: fr-FR
+    weight: 2
+permalinks:
+  page:
+    posts: /:contentbasename/
+taxonomies:
+  tag: tags
+capitalizeListTitles: false
+titleCaseStyle: none
+markup:
+  goldmark:
+    renderer:
+      unsafe: false
+  highlight:
+    noClasses: false
+  tableOfContents:
+    startLevel: 2
+    endLevel: 2
+params:
+  siteURL: https://busypeople.app
+  codeURL: https://github.com/busypeopleapp

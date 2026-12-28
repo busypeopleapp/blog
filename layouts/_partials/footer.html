@@ -1,0 +1,10 @@
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <h2>{{ i18n "code" }}</h2>
+      <p>{{ i18n "codeLead" }}</p>
+    </div>
+    <p class="cta"><a class="btn" href="{{ site.Params.codeURL }}">{{ i18n "codeLink" }}</a><a class="btn ghost" href="{{ site.Params.siteURL }}/{{ site.Language.Lang }}/">{{ i18n "siteLink" }}</a></p>
+    <p class="legal">{{ partial "logo.html" . }}© {{ now.Year }} BusyPeople{{ with site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS</a>{{ end }}</p>
+  </div>
+</footer>

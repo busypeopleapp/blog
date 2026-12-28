@@ -1,0 +1,22 @@
+{{ define "main" }}
+<div class="hero">
+  {{ partial "header.html" . }}
+  <div class="wrap open">
+    <h1>{{ partial "title.html" (dict "title" .Title "mark" .Params.mark) }}</h1>
+    <p class="lead">{{ partial "text.html" .Description }}</p>
+    {{ partial "meta.html" . }}
+  </div>
+  {{- if .Params.cover }}
+  <figure class="cover">
+    {{ partial "cover.html" . }}
+    {{ with .Params.coverCaption }}<figcaption class="wrap">{{ partial "text.html" . }}</figcaption>{{ end }}
+  </figure>
+  {{- end }}
+</div>
+<div class="wrap read" id="main">
+  <aside class="toc">
+    <details open><summary>{{ i18n "contents" }}</summary>{{ .TableOfContents }}</details>
+  </aside>
+  <article>{{ .Content }}</article>
+</div>
+{{ end }}

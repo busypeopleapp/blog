@@ -1,0 +1,21 @@
+{{- /* Opening picture of the article on the Postgres lock: one question, three answers.
+       coverLabels: the question's title, "Server", what the winner does, what the others do. */ -}}
+{{- $l := .Params.coverLabels -}}
+<div class="onelock wrap">
+  <div class="pane">
+    <h2>{{ index $l 0 }}</h2>
+    <pre><code>SELECT pg_try_advisory_xact_lock(
+  hashtextextended('<b class="a">chats.emails</b>', 0)
+);</code></pre>
+  </div>
+  <div class="answers">
+    {{- range $i, $name := slice "A" "B" "C" }}
+    {{- $won := eq $i 1 }}
+    <div class="answer{{ if $won }} won{{ end }}">
+      <b>{{ index $l 1 }} {{ $name }}</b>
+      <code>{{ $won }}</code>
+      <span>{{ index $l (cond $won 2 3) }}</span>
+    </div>
+    {{- end }}
+  </div>
+</div>

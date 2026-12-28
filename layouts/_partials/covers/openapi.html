@@ -1,0 +1,27 @@
+{{- /* Opening picture of the OpenAPI article: the struct, and the YAML it becomes.
+       Each colour (a, b, c, d) follows one piece of information from one side to the other. */ -}}
+<div class="struct"{{ with .Resources.Get "lines.png" }} style="--lines:url('{{ .RelPermalink | safeURL }}')"{{ end }}>
+  <div class="wrap">
+    <div class="pane">
+      <h2>{{ index .Params.coverLabels 0 }}</h2>
+      <pre><code>type PostInput struct {
+  Name  string `validate:"<b class="a">min=1</b>,<b class="b">max=256</b>"`
+  Users <b class="d">*int32</b> `validate:"<b class="c">min=0</b>"`
+}</code></pre>
+    </div>
+    <svg class="arrow" aria-hidden="true" viewBox="0 0 72 48"><path d="M4 24h60M44 5l20 19-20 19" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="pane">
+      <h2>{{ index .Params.coverLabels 1 }}</h2>
+      <pre><code>name:
+  type: string
+  <b class="b">maxLength: 256</b>
+  <b class="a">minLength: 1</b>
+users:
+  type: integer
+  <b class="d">maximum: 2147483647</b>
+  <b class="c">minimum: 0</b>
+  <b class="d">format: int32</b>
+  <b class="d">nullable: true</b></code></pre>
+    </div>
+  </div>
+</div>

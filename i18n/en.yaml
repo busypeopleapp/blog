@@ -1,0 +1,17 @@
+name: { other: "git blame us, the BusyPeople technical blog" }
+lead: { other: "Our choices, our code, and what went right or wrong on the way." }
+headline: { other: "How we build BusyPeople" }
+headlineMark: { other: "build" }
+skip: { other: "Skip to content" }
+contents: { other: "In this article" }
+readingTime: { other: "{{ .Count }} min read" }
+theme: { other: "Change the theme" }
+copy: { other: "Copy" }
+copied: { other: "Copied" }
+code: { other: "Our code is open source" }
+codeLead: { other: "The server, the web and desktop apps, and the command line are on GitHub." }
+codeLink: { other: "Read the code" }
+siteLink: { other: "Discover BusyPeople" }
+source: { other: "Source code" }
+notFound: { other: "This page does not exist" }
+allArticles: { other: "All articles" }

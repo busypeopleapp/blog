@@ -1,0 +1,78 @@
+# Builds the site and publishes it on GitHub Pages: on every push to main, and
+# every morning, so that an article dated in the future goes online on its day.
+# On a pull request, it only builds.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '15 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.event_name == 'pull_request' && github.ref || 'site' }}
+  cancel-in-progress: false
+
+env:
+  HUGO_VERSION: 0.173.2
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Hugo
+        run: |
+          cd "$RUNNER_TEMP"
+          archive="hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          url="https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}"
+          curl -fsSL --retry 3 -O "$url/$archive" -O "$url/hugo_${HUGO_VERSION}_checksums.txt"
+          grep "  $archive\$" "hugo_${HUGO_VERSION}_checksums.txt" | sha256sum --check
+          mkdir hugo && tar -xzf "$archive" -C hugo hugo
+          echo "$RUNNER_TEMP/hugo" >> "$GITHUB_PATH"
+      # Drafts and future articles too, so that a mistake in one shows before
+      # its day.
+      - name: Check every article
+        run: hugo --buildDrafts --buildFuture --panicOnWarning --destination "$RUNNER_TEMP/check"
+      - name: Build the site
+        run: |
+          hugo --panicOnWarning
+          cp public/en/404.html public/404.html # the one GitHub Pages looks for
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: public
+          retention-days: 1
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  # GitHub turns off the schedules of a repository without any activity for 60
+  # days: turning it on again starts the count over.
+  keep-schedule:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --silent --method PUT "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/enable"

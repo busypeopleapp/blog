@@ -1,0 +1,6 @@
+{{ define "main" }}
+<div class="hero">
+  {{ partial "header.html" . }}
+  <div class="wrap open"><h1><mark>404</mark></h1><p class="lead">{{ i18n "notFound" }}. <a href="{{ site.Home.RelPermalink }}">{{ i18n "allArticles" }}</a></p></div>
+</div>
+{{ end }}

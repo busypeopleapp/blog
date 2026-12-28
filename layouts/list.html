@@ -1,0 +1,7 @@
+{{ define "main" }}
+<div class="hero">
+  {{ partial "header.html" . }}
+  <div class="wrap open"><h1>{{ .Title }}</h1></div>
+</div>
+{{ partial "list.html" .Pages }}
+{{ end }}

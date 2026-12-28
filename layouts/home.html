@@ -1,0 +1,10 @@
+{{ define "main" }}
+<div class="hero">
+  {{ partial "header.html" . }}
+  <div class="wrap open">
+    <h1>{{ partial "title.html" (dict "title" (i18n "headline") "mark" (i18n "headlineMark")) }}</h1>
+    <p class="lead">{{ i18n "lead" }}</p>
+  </div>
+</div>
+{{ partial "list.html" (where site.RegularPages "Section" "posts") }}
+{{ end }}

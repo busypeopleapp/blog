@@ -1,0 +1,34 @@
+{{- /* Opening picture of the SFU article: the same call of five people, without and with a server.
+       Yellow is what Alice sends, blue the copies the server makes. */ -}}
+{{- $pts := slice (slice 160 34) (slice 280 121) (slice 234 262) (slice 86 262) (slice 40 121) -}}
+{{- $names := slice "Alice" "Bob" "Chloé" "David" "Emma" -}}
+{{- $params := .Params -}}
+<div class="sfu wrap">
+  {{- range $side := seq 0 1 }}
+  <div class="pane">
+    <h2>{{ index $params.coverLabels $side }}</h2>
+    <svg viewBox="0 0 320 300" aria-hidden="true">
+      {{- if eq $side 0 }}
+        {{- range $i := seq 1 3 }}{{ range $j := seq (add $i 1) 4 }}
+      <line class="other" x1="{{ index $pts $i 0 }}" y1="{{ index $pts $i 1 }}" x2="{{ index $pts $j 0 }}" y2="{{ index $pts $j 1 }}"/>
+        {{- end }}{{ end }}
+        {{- range $i := seq 1 4 }}
+      <line class="sent" x1="160" y1="34" x2="{{ index $pts $i 0 }}" y2="{{ index $pts $i 1 }}"/>
+        {{- end }}
+      {{- else }}
+        {{- range $i := seq 1 4 }}
+      <line class="copy" x1="160" y1="160" x2="{{ index $pts $i 0 }}" y2="{{ index $pts $i 1 }}"/>
+        {{- end }}
+      <line class="sent" x1="160" y1="34" x2="160" y2="160"/>
+      <rect x="124" y="139" width="72" height="42" rx="10"/>
+      <text class="server" x="160" y="167">SFU</text>
+      {{- end }}
+      {{- range $i, $p := $pts }}
+      <circle{{ if eq $i 0 }} class="alice"{{ end }} cx="{{ index $p 0 }}" cy="{{ index $p 1 }}" r="31"/>
+      <text{{ if eq $i 0 }} class="alice"{{ end }} x="{{ index $p 0 }}" y="{{ add (index $p 1) 5 }}">{{ index $names $i }}</text>
+      {{- end }}
+    </svg>
+    <p>{{ index $params.coverCounts $side }}</p>
+  </div>
+  {{- end }}
+</div>
