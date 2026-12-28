@@ -6,10 +6,7 @@
   <title>{{ if .IsHome }}{{ i18n "name" }}{{ else }}{{ partial "text.html" .Title }} | BusyPeople{{ end }}</title>
   {{- $desc := partial "text.html" (.Description | default (i18n "lead")) }}
   <meta name="description" content="{{ $desc }}">
-  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
-  <meta property="og:title" content="{{ partial "text.html" (.Title | default (i18n "headline")) }}">
-  <meta property="og:description" content="{{ $desc }}">
-  <meta property="og:url" content="{{ .Permalink }}">
+  {{- partial "share.html" . }}
   <link rel="canonical" href="{{ .Permalink }}">
   {{- range .AllTranslations }}
   <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">

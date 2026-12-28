@@ -42,6 +42,7 @@ Once, in the settings of the repository, **Pages**: choose "GitHub Actions" as t
 - `i18n/`: the texts of the interface.
 - `static/`: fonts (Rubik, Inter, JetBrains Mono, under the SIL Open Font License) and Mermaid, hosted by the site itself: readers' browsers call no other host.
 - `tools/cover-openapi.py`: draws the picture of the OpenAPI article.
+- `tools/share-images.py`: draws the pictures shown when a page is shared, in `assets/share/`. Run it for each new article, and again when its title or cover changes.
 
 ## License
 
