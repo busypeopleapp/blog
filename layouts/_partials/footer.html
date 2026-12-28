@@ -6,6 +6,9 @@
     </div>
     <p class="cta"><a class="btn" href="{{ site.Params.codeURL }}">{{ i18n "codeLink" }}</a><a class="btn ghost" href="{{ site.Params.siteURL }}/{{ site.Language.Lang }}/">{{ i18n "siteLink" }}</a></p>
     <p class="license">{{ i18n "license" }} <a href="https://github.com/busypeopleapp/blog/blob/main/LICENSE.md" rel="license">{{ i18n "licenseLink" }}</a></p>
+    {{- with site.Params.goatcounter }}
+    <p class="license">{{ i18n "visits" }} <a href="https://www.goatcounter.com/help/privacy">{{ i18n "visitsLink" }}</a></p>
+    {{- end }}
     <p class="legal">{{ partial "logo.html" . }}© {{ now.Year }} BusyPeople{{ with site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS</a>{{ end }}</p>
   </div>
 </footer>

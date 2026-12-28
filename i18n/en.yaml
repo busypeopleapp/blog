@@ -22,4 +22,6 @@ commentsHide: { other: "Hide the comments, and stop opening them on every articl
 commentsLink: { other: "Read the comments on GitHub" }
 license: { other: "The articles and the code of this blog are under the MIT license: copy them, share them, translate them, change them, even sell them. Just keep the copyright and license notice with them." }
 licenseLink: { other: "Read the license" }
+visits: { other: "We count visits with GoatCounter, without cookies: the page, the site you came from, your browser, system, language, screen size and approximate location. Your IP address is not stored." }
+visitsLink: { other: "What GoatCounter keeps" }
 diagram: { other: "Diagram:" }

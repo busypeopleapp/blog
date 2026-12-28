@@ -38,5 +38,8 @@
   {{- $js := resources.Get "js/main.js" }}
   {{- if hugo.IsProduction }}{{ $js = $js | minify | fingerprint }}{{ end }}
   <script src="{{ $js.RelPermalink }}" data-copy="{{ i18n "copy" }}" data-copied="{{ i18n "copied" }}"{{ if .Store.Get "mermaid" }} data-mermaid="{{ "js/mermaid-13.0.0.min.js" | relURL }}" data-diagram="{{ i18n "diagram" }}"{{ end }} defer></script>
+  {{- if hugo.IsProduction }}{{ with site.Params.goatcounter }}
+  <script src="{{ "js/goatcounter-5.js" | relURL }}" data-goatcounter="https://{{ . }}.goatcounter.com/count" defer></script>
+  {{- end }}{{ end }}
 </body>
 </html>

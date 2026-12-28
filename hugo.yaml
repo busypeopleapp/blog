@@ -35,6 +35,7 @@ markup:
 params:
   siteURL: https://busypeople.app
   codeURL: https://github.com/busypeopleapp
+  goatcounter: busypeople-blog # site code on goatcounter.com, public; empty: no visit is counted
   comments: # public identifiers, from https://giscus.app
     repo: busypeopleapp/blog
     repoID: R_kgDOWkpj9w
