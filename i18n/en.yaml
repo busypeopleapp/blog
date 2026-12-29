@@ -1,4 +1,5 @@
 name: { other: "git blame us, the BusyPeople technical blog" }
+siteName: { other: "Git blame us: BusyPeople technical blog" } # shown by search engines and shared links
 lead: { other: "Our choices, our code, and what went right or wrong on the way." }
 headline: { other: "How we build BusyPeople" }
 headlineMark: { other: "build" }

@@ -7,6 +7,9 @@
   {{- $desc := partial "text.html" (.Description | default (i18n "lead")) }}
   <meta name="description" content="{{ $desc }}">
   {{- partial "share.html" . }}
+  {{- if .IsHome }}
+  {{ partial "site-name.html" . }}
+  {{- end }}
   <link rel="canonical" href="{{ .Permalink }}">
   {{- range .AllTranslations }}
   <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
