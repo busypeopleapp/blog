@@ -13,7 +13,7 @@
     {{- warnf "%s has no picture for sharing: run tools/share-images.py" .File.Path -}}
   {{- end -}}
 {{- end }}
-  <meta property="og:site_name" content="BusyPeople">
+  <meta property="og:site_name" content="{{ i18n "siteName" }}">
   <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
   <meta property="og:title" content="{{ $title }}">
   <meta property="og:description" content="{{ partial "text.html" (.Description | default (i18n "lead")) }}">

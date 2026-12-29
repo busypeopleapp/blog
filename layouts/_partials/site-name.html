@@ -1,0 +1,9 @@
+{{- /* The name search engines show above the blog's address, for the home pages: without it,
+       Google can show the name of the parent domain. */ -}}
+{{- $site := dict
+  "@context" "https://schema.org"
+  "@type" "WebSite"
+  "name" (i18n "siteName")
+  "alternateName" (slice "Git blame us" "BusyPeople Blog" (urls.Parse site.BaseURL).Host)
+  "url" site.BaseURL -}}
+<script type="application/ld+json">{{ $site | jsonify | safeJS }}</script>

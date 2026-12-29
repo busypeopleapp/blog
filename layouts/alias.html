@@ -1,0 +1,12 @@
+<!doctype html>
+{{- /* The page at an address that moved. The root is one, to the default language: search
+       engines look there for the blog's name. */}}
+<html lang="{{ site.Language.Lang }}">
+<head>
+  <meta charset="utf-8">
+  <title>{{ i18n "siteName" }}</title>
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ partial "site-name.html" . }}
+  <meta http-equiv="refresh" content="0; url={{ .Permalink }}">
+</head>
+</html>
