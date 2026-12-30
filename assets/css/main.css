@@ -170,6 +170,12 @@ h1 mark { display: inline-block; padding: 0 .2em .05em; border-radius: .2em; bac
   .onelock .answer code { grid-area: 1 / 2 / 3 / 3; font-size: 28px; }
 }
 
+/* Picture of the article on the outbox (layouts/_partials/covers/bothornone.html) */
+.bothornone { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding-block: 12px; }
+.bothornone i { font-style: normal; opacity: .7; }
+.bothornone .none span, .bothornone .none span b { color: #9fb4c6; text-decoration: line-through; }
+@container cover (width < 700px) { .bothornone { grid-template-columns: minmax(0, 1fr); gap: 14px; } .bothornone .pane pre { font-size: 11.5px; } }
+
 /* Reading */
 .read { padding-block: 56px 88px; }
 .toc { font-size: 15px; line-height: 1.4; margin-bottom: 40px; }

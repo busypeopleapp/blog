@@ -1,0 +1,14 @@
+{{- /* Opening picture of the article on the outbox: the change and its event, together or not at all.
+       coverLabels: the change, the event, what a commit keeps, what a rollback keeps. */ -}}
+{{- $l := .Params.coverLabels -}}
+<div class="bothornone wrap">
+  {{- range $i, $word := slice "COMMIT" "ROLLBACK" }}
+  <div class="pane{{ if $i }} none{{ end }}">
+    <h2>{{ index $l (add 2 $i) }}</h2>
+    <pre><code>BEGIN;
+<span>INSERT INTO <b class="b">users_projects</b> … <i>-- {{ index $l 0 }}</i></span>
+<span>INSERT INTO <b class="a">outbox</b> … <i>-- {{ index $l 1 }}</i></span>
+<b class="{{ if $i }}c{{ else }}d{{ end }}">{{ $word }}</b>;</code></pre>
+  </div>
+  {{- end }}
+</div>
