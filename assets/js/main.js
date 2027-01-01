@@ -92,6 +92,7 @@
   // Mermaid diagrams: drawn with the page's colours, again when the theme changes.
   // Mermaid is heavy: it is loaded as the reader gets close to the first diagram.
   // On a phone, left-to-right flowcharts are drawn top to bottom, or they would be unreadable.
+  // Sequence diagrams get narrower boxes, closer together.
   const diagrams = [...document.querySelectorAll('.mermaid')].map((el) => ({
     el,
     text: el.textContent,
@@ -121,7 +122,7 @@
         noteBkgColor: '#5bc5f4', noteTextColor: '#0b1b2b', noteBorderColor: '#5bc5f4',
       },
       flowchart: { useMaxWidth: false, curve: 'basis', padding: 14, rankSpacing: 34 },
-      sequence: { useMaxWidth: false, mirrorActors: false },
+      sequence: { useMaxWidth: false, mirrorActors: false, ...(phone.matches && { width: 110, actorMargin: 16, diagramMarginX: 4 }) },
     });
     for (const { el, text } of diagrams) {
       el.removeAttribute('data-processed');
