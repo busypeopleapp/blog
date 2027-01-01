@@ -1,0 +1,6 @@
+{{- /* A picture of the article's folder: ![what it shows](file.png "caption"). */ -}}
+{{- $img := .Page.Resources.GetMatch .Destination -}}
+{{- if not $img }}{{ errorf "%s: no picture %q" .Page.Path .Destination }}{{ else -}}
+<figure class="picture"><img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ .Text }}" loading="lazy">
+{{- with .Title }}<figcaption>{{ $.Page.RenderString . }}</figcaption>{{ end }}</figure>
+{{- end -}}

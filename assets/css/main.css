@@ -176,6 +176,14 @@ h1 mark { display: inline-block; padding: 0 .2em .05em; border-radius: .2em; bac
 .bothornone .none span, .bothornone .none span b { color: #9fb4c6; text-decoration: line-through; }
 @container cover (width < 700px) { .bothornone { grid-template-columns: minmax(0, 1fr); gap: 14px; } .bothornone .pane pre { font-size: 11.5px; } }
 
+/* Picture of the article on the terminal client (layouts/_partials/covers/byname.html) */
+.byname { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 24px; align-items: center; padding-block: 12px; }
+.byname .pane { align-self: stretch; }
+.byname i { font-style: normal; opacity: .7; }
+.byname u { display: inline-block; width: .6em; height: 1.15em; margin-left: 2px; background: currentColor; vertical-align: text-bottom; }
+.byname kbd { padding: 12px 20px 14px; border-radius: 12px; background: var(--mark); color: var(--mark-fg); font: 700 clamp(20px, 2.4cqi, 30px)/1.2 var(--display); }
+@container cover (width < 700px) { .byname { grid-template-columns: minmax(0, 1fr); gap: 12px; } .byname kbd { justify-self: center; padding: 8px 18px 9px; } }
+
 /* Reading */
 .read { padding-block: 56px 88px; }
 .toc { font-size: 15px; line-height: 1.4; margin-bottom: 40px; }
@@ -185,7 +193,7 @@ h1 mark { display: inline-block; padding: 0 .2em .05em; border-radius: .2em; bac
 .toc a:hover { color: var(--strong); }
 .toc a[aria-current] { color: var(--link); font-weight: 600; }
 article > * { max-width: 41em; }
-article > .code, article > .diagram, article > .table { max-width: none; }
+article > .code, article > .diagram, article > .table, article > .picture { max-width: none; }
 article > :first-child { margin-top: 0; }
 article > p:first-child { font-size: 1.18em; line-height: 1.6; color: var(--strong); max-width: 36em; }
 h2 { margin: 2.2em 0 .7em; font-size: clamp(26px, 3vw, 34px); line-height: 1.15; letter-spacing: -.02em; font-weight: 700; }
@@ -196,6 +204,9 @@ article li { margin-block: .5em; }
 article ul, article ol { padding-left: 1.3em; }
 article li::marker { color: var(--link); }
 article img { max-width: 100%; height: auto; }
+.picture { margin: 1.9em 0; }
+.picture img { display: block; border-radius: 14px; }
+.picture figcaption { margin-top: 10px; color: var(--muted); font-size: 15px; line-height: 1.45; }
 strong { color: var(--strong); }
 .comments { margin-top: 72px; padding-top: 32px; border-top: 1px solid var(--line); }
 .comments h2 { margin: 0 0 8px; font-size: 28px; }

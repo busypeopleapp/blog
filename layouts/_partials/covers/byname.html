@@ -1,0 +1,17 @@
+{{- /* Opening picture of the article on the terminal client: a name typed, Tab, the address.
+       coverLabels: before Tab, after Tab. */ -}}
+{{- $l := .Params.coverLabels -}}
+<div class="byname wrap">
+  <div class="pane">
+    <h2>{{ index $l 0 }}</h2>
+    <pre><code><i>bp tasks create "Fix the footer"</i>
+  --assignee <b class="a">mart</b><u></u></code></pre>
+  </div>
+  <kbd>Tab</kbd>
+  <div class="pane">
+    <h2>{{ index $l 1 }}</h2>
+    <pre><code><i>bp tasks create "Fix the footer"</i>
+  --assignee <b class="d">b.<b class="a">mart</b>in@example.com</b><u></u>
+             <span>Bob <b class="a">Mart</b>in</span></code></pre>
+  </div>
+</div>

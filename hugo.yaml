@@ -25,6 +25,8 @@ capitalizeListTitles: false
 titleCaseStyle: none
 markup:
   goldmark:
+    parser:
+      wrapStandAloneImageWithinParagraph: false
     renderer:
       unsafe: false
   highlight:
